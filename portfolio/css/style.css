@@ -349,16 +349,6 @@ footer {
   letter-spacing: 0.06em;
 }
 
-.font-heading {
-  font-family: var(--font-heading);
-  font-weight: 600;
-}
-
-.font-body {
-  font-family: var(--font-body);
-  font-weight: 600;
-}
-
 .font-nippo {
   font-family: "Nippo", sans-serif;
   font-weight: 400;
@@ -396,17 +386,6 @@ footer {
   letter-spacing: 0.01em;
 }
 
-/* 박스 내부 제목: 해당 박스 본문 크기의 1.5배 */
-
-.box-title {
-  margin-bottom: 0.25em;
-
-  font-family: var(--font-heading);
-  font-size: 1.5em;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
 .red-ink {
   color: var(--red);
 }
@@ -422,13 +401,6 @@ footer {
 
 .ticket-box a:hover {
   text-decoration: none;
-}
-
-/* 편집용 박스 테두리 */
-
-.show-guides .ticket-box {
-  outline: 1px dashed #1559bc;
-  background: rgb(255 255 255 / 15%);
 }
 
 /* ===== 티켓 아래 링크 ===== */
@@ -449,23 +421,6 @@ footer {
 
 .profile-link:hover {
   text-decoration: none;
-}
-
-.scroll-guide {
-  display: block;
-  width: fit-content;
-
-  margin: 16px auto 0;
-  padding: 8px 16px;
-  font-size: 26px;
-}
-
-footer {
-  padding: 28px 0;
-
-  color: #666;
-  font-size: 12px;
-  text-align: center;
 }
 
 /* ===== 모바일 ===== */
@@ -579,10 +534,6 @@ footer {
 }
 
 /* ===== 링크에 빛 효과 ===== */
-.glow-link {
-  transition: text-shadow 0.9s ease;
-}
-
 /* 글자에 옅은 노란빛 */
 .glow-link:hover,
 .glow-link:focus-visible {
@@ -593,33 +544,7 @@ footer {
     0 0 2px rgba(255, 210, 50, 0.5);
 }
 
-/* SVG 아이콘과 화살표에도 같은 빛 적용 */
-.glow-link svg {
-  transition: filter 0.2s ease;
-}
-
-.glow-link:hover svg,
-.glow-link:focus-visible svg {
-  filter: drop-shadow(0 0 3px rgba(255, 220, 70, 0.8));
-}
-
-.ticket-mark {
-    position: absolute;
-
-    left: calc(var(--x) * 1%);
-    top: calc(var(--y) * 1%);
-    width: calc(var(--w) * 1%);
-    height: auto;
-
-    transform: translate(-50%, -50%) rotate(var(--rotate, 0deg));
-    z-index: 10;
-}
-
 /* ===== 프로젝트 섹션 ===== */
-#projects {
-    margin-top: 300px;
-}
-
 /* Projects 전체 영역 */
 #projects {
     width: min(1100px, 88%);
@@ -667,6 +592,8 @@ footer {
 /* 우표 전체: 틀과 대시보드가 함께 회전 */
 .project-stamp {
     position: relative;
+  left: var(--stamp-x, 0px);
+  top: var(--stamp-y, 0px);
     width: 100%;
     aspect-ratio: 1 / 1;
     display: block;
@@ -720,7 +647,7 @@ footer {
 .project-info h3 {
     margin: 0 0 18px;
     color: lab(57.48% 0 -0.01);
-    font-size: clamp(24px, 3vw, 42px);
+  font-size: 20px;
     font-weight: 400;
 }
 
@@ -783,13 +710,7 @@ footer {
     border-bottom: 1.7px solid oklab(92.494% 0 -0.00011);
 }
 
-/* 각 프로젝트 이름 크기 */
-#projects .project-info h3 {
-    font-size: 20px;
-    font-weight: 400;
-}
-
-.project-title,
+/* 프로젝트 설명 위치 조절 */
 .project-description {
     position: relative;
     left: var(--move-x, 0px);
@@ -802,11 +723,10 @@ footer {
 }
 
 #projects .project-stamp {
-    display: block;
-    position: relative;
     z-index: 1;
     pointer-events: auto;
-    cursor: pointer;
+  isolation: isolate;
+  overflow: visible;
 }
 
 /* 클릭은 바깥의 a 태그가 받도록 */
@@ -814,38 +734,6 @@ footer {
 #projects .project-stamp .stamp-screenshot,
 #projects .project-stamp .stamp-frame {
     pointer-events: none;
-}
-
-.github-contact {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35em;
-    position: relative;
-    pointer-events: auto;
-}
-
-/* 글자 위치는 유지하면서 마크만 왼쪽에 배치 */
-.github-contact-mark {
-    position: absolute;
-    width: 1em;
-    height: auto;
-
-    left: -1.4em;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.github-contact .github-contact-mark {
-    position: static;
-    display: block;
-
-    width: 1em;
-    height: 1em;
-    max-width: none;
-    object-fit: contain;
-
-    transform: none;
-    flex-shrink: 0;
 }
 
 .ticket-box .contact-link {
@@ -880,16 +768,6 @@ footer {
     text-decoration: none;
     text-shadow: 0 0 5px rgba(233, 80, 40, 0.15);
 }
-
-.glow-link .contact-mark {
-    transition: filter 0.2s ease;
-}
-
-.glow-link:hover .contact-mark,
-.glow-link:focus-visible .contact-mark {
-    filter: drop-shadow(0 0 3px rgba(255, 220, 70, 0.8));
-}
-
 
 /* ===== 페이지 임시 이미지 ===== */
 main.image-page {
@@ -1082,14 +960,8 @@ main.image-page {
         drop-shadow(0 0 1px rgba(255, 210, 50, 0.5));
 }
 
-/* 우표끼리의 앞뒤 순서를 이 안에서 관리 */
-#projects .project-stamp {
-    isolation: isolate;
-    overflow: visible;
-}
-
 /* 뒤쪽 우표 */
-.stamp-back {
+.project-stamp .stamp-back {
     position: absolute;
     inset: auto;
     left: 0;
@@ -1102,7 +974,7 @@ main.image-page {
     object-fit: fill;
     transform-origin: center;
     transform:
-        translate(var(--back-x, 10%), var(--back-y, -8%))
+      translate(var(--back-x, 35px), var(--back-y, -25px))
         rotate(var(--back-rotate, -5deg));
 
     z-index: 0;
@@ -1116,31 +988,6 @@ main.image-page {
 /* 앞쪽 우표틀을 가장 위에 */
 .project-stamp .stamp-frame {
     z-index: 2;
-}
-
-#projects .project-stamp {
-    position: relative;
-
-    /* 앞뒤 우표 전체 이동 */
-    left: var(--stamp-x, 0px);
-    top: var(--stamp-y, 0px);
-
-    /* 앞뒤 우표 전체 회전 */
-    transform: rotate(var(--rotate, 0deg));
-}
-
-/* 뒤쪽 우표만 추가 이동·회전 */
-.project-stamp .stamp-back {
-    transform:
-        translate(var(--back-x, 35px), var(--back-y, -25px))
-        rotate(var(--back-rotate, -5deg));
-}
-
-.project-stamp .stamp-back {
-    width: var(--back-width, 100%);
-    height: var(--back-height, 100%);
-    max-width: none;
-    object-fit: fill;
 }
 
 /* 취미 및 관심사 제목 */
@@ -1185,8 +1032,4 @@ main.image-page {
     width: 100%;
 }
 
-/* 이전에 추가한 줄 간격 초기화 */
-.interest-images + .interest-images {
-    margin-top: 0;
-}
 
